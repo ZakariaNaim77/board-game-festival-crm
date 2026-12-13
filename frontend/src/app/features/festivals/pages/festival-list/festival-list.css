@@ -1,0 +1,92 @@
+.festival-page {
+  padding: 20px;
+}
+
+
+.festival-list {
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      auto-fit,
+      minmax(260px, 1fr)
+    );
+
+  gap: 20px;
+}
+
+
+.selection-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+
+  gap: 12px;
+
+  margin-bottom: 20px;
+
+  padding: 14px;
+
+  background: #f3f4f6;
+
+  border-radius: 12px;
+}
+
+
+.selection-actions span {
+  font-weight: 600;
+
+  color: #374151;
+}
+
+
+.selection-actions button {
+  border: none;
+
+  padding: 9px 16px;
+
+  border-radius: 8px;
+
+  background: #2563eb;
+
+  color: white;
+
+  cursor: pointer;
+
+  transition: background 0.2s ease;
+}
+
+
+.selection-actions button:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+
+.selection-actions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+
+.status-message,
+.empty-message {
+  text-align: center;
+
+  padding: 30px;
+
+  color: #6b7280;
+}
+
+
+.error-message {
+  text-align: center;
+
+  padding: 20px;
+
+  color: #dc2626;
+
+  background: #fee2e2;
+
+  border-radius: 10px;
+}

@@ -1,0 +1,131 @@
+<section class="festival-page">
+
+  <app-page-header
+    title="Festivals"
+    [subtitle]="
+      festivalService.festivalCount()
+      + ' festival(s)'
+    "
+  >
+    @if (canManage()) {
+      <button
+        type="button"
+        (click)="addFestival()"
+      >
+        Ajouter un festival
+      </button>
+    }
+  </app-page-header>
+
+  @if (festivalService.loading()) {
+
+    <p class="status-message">
+      Chargement des festivals...
+    </p>
+
+  } @else if (festivalService.error()) {
+
+    <p class="error-message">
+      {{ festivalService.error() }}
+    </p>
+
+  } @else {
+
+    @if (selectedCount() > 0) {
+
+      <div class="selection-actions">
+
+        <span>
+          {{ selectedCount() }}
+          sélectionné(s)
+        </span>
+
+
+        @if (canManage()) {
+
+          <button
+            type="button"
+            [disabled]="!canEdit()"
+            (click)="editSelected()"
+          >
+            Modifier
+          </button>
+
+
+          <button
+            type="button"
+            [disabled]="!canDelete()"
+            (click)="deleteSelected()"
+          >
+            Supprimer
+          </button>
+
+        }
+
+        <button
+          type="button"
+          [disabled]="!canViewDetails()"
+          (click)="viewSelectedDetails()"
+        >
+          Voir détail
+        </button>
+
+
+        <button
+          type="button"
+          (click)="clearSelection()"
+        >
+          Annuler
+        </button>
+
+      </div>
+
+    }
+
+
+    <div class="festival-list">
+
+      @for (
+        festival of festivalService.festivals();
+        track festival.id
+      ) {
+
+        <app-festival-card
+
+          [festival]="festival"
+          [availableTables]="availableTablesForFestival(festival.id)"
+
+          [selectable]="true"
+          [editable]="canManage()"
+
+          [selected]="
+            isSelected(festival.id)
+          "
+
+          (selectionChange)="
+            toggleSelection($event)
+          "
+
+          (edit)="
+            editFestival($event)
+          "
+
+          (remove)="
+            deleteFestival($event)
+          "
+
+        />
+
+      } @empty {
+
+        <p class="empty-message">
+          Aucun festival disponible.
+        </p>
+
+      }
+
+    </div>
+
+  }
+
+</section>

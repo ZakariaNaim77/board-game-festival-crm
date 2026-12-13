@@ -1,0 +1,132 @@
+<section class="zone-form">
+
+  <h3>
+    @if (isEditMode()) {
+      Modifier la zone de plan
+    } @else {
+      Ajouter une zone de plan
+    }
+  </h3>
+
+
+  @if (submitError()) {
+
+    <p class="error-message">
+      {{ submitError() }}
+    </p>
+
+  }
+
+
+  <form
+    [formGroup]="form"
+    (ngSubmit)="submit()"
+  >
+
+    <div class="form-field">
+
+      <label for="nom">
+        Nom
+      </label>
+
+      <input
+        id="nom"
+        type="text"
+        formControlName="nom"
+      />
+
+    </div>
+
+
+    <div class="form-field">
+
+      <label for="zone_tarifaire_id">
+        Zone tarifaire
+      </label>
+
+      <select
+        id="zone_tarifaire_id"
+        formControlName="zone_tarifaire_id"
+      >
+
+        <option
+          [value]="0"
+        >
+          Sélectionner une zone tarifaire
+        </option>
+
+
+        @for (
+          zone of zonesTarifaires();
+          track zone.id
+        ) {
+
+          <option
+            [value]="zone.id"
+          >
+            {{ zone.nom }}
+          </option>
+
+        }
+
+      </select>
+
+    </div>
+
+
+    <div class="form-field">
+
+      <label for="nb_tables_total">
+        Nombre de tables
+      </label>
+
+      <input
+        id="nb_tables_total"
+        type="number"
+        min="0"
+        formControlName="nb_tables_total"
+      />
+
+    </div>
+
+
+    <div class="form-actions">
+
+      <button
+        type="submit"
+        [disabled]="
+          form.invalid ||
+          isSubmitting()
+        "
+      >
+
+        @if (isSubmitting()) {
+
+          Enregistrement...
+
+        } @else if (isEditMode()) {
+
+          Enregistrer
+
+        } @else {
+
+          Ajouter
+
+        }
+
+      </button>
+
+
+      <button
+        type="button"
+        [disabled]="isSubmitting()"
+        (click)="cancel()"
+      >
+        Annuler
+      </button>
+
+    </div>
+
+  </form>
+
+</section>

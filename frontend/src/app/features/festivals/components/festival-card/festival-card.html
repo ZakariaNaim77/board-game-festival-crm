@@ -1,0 +1,69 @@
+<article class="festival-card">
+
+  <header>
+    <h2>
+      {{ festival().nom }}
+    </h2>
+
+    <span>
+      {{ statusLabel() }}
+    </span>
+  </header>
+
+
+  <div class="festival-card__content">
+
+    <p>
+      {{ formattedDateRange() }}
+    </p>
+
+    @if (availableTables() !== null) {
+      <p>
+        Tables disponibles : {{ availableTables() }}
+      </p>
+    }
+
+  </div>
+
+
+  @if (selectable() || editable()) {
+
+    <div class="festival-card__actions">
+
+      <label>
+
+        <input
+          type="checkbox"
+          [checked]="selected()"
+          (change)="toggleSelection()"
+        />
+
+        Sélectionner
+
+      </label>
+
+
+      @if (editable()) {
+
+        <button
+          type="button"
+          (click)="editFestival()"
+        >
+          Modifier
+        </button>
+
+
+        <button
+          type="button"
+          (click)="removeFestival()"
+        >
+          Supprimer
+        </button>
+
+      }
+
+    </div>
+
+  }
+
+</article>

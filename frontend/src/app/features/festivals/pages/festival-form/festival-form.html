@@ -1,0 +1,144 @@
+<section class="festival-form">
+
+  <h2>
+    @if (isEditMode()) {
+      Modifier le festival
+    } @else {
+      Ajouter un festival
+    }
+  </h2>
+
+  @if (submitError()) {
+
+    <p class="error-message">
+      {{ submitError() }}
+    </p>
+
+  }
+
+
+  <form
+    [formGroup]="form"
+    (ngSubmit)="submit()"
+  >
+
+    <div class="form-field">
+
+      <label for="nom">
+        Nom
+      </label>
+
+      <input
+        id="nom"
+        type="text"
+        formControlName="nom"
+      />
+
+      @if (
+        form.controls.nom.touched &&
+        form.controls.nom.invalid
+      ) {
+
+        <span class="error">
+          Le nom est obligatoire.
+        </span>
+
+      }
+
+    </div>
+
+
+    <div class="form-field">
+
+      <label for="date_debut">
+        Date de début
+      </label>
+
+      <input
+        id="date_debut"
+        type="date"
+        formControlName="date_debut"
+      />
+
+    </div>
+
+
+    <div class="form-field">
+
+      <label for="date_fin">
+        Date de fin
+      </label>
+
+      <input
+        id="date_fin"
+        type="date"
+        formControlName="date_fin"
+      />
+
+    </div>
+
+
+    <label class="checkbox-field">
+
+      <input
+        type="checkbox"
+        formControlName="est_courant"
+      />
+
+      Festival courant
+
+    </label>
+
+
+    <label class="checkbox-field">
+
+      <input
+        type="checkbox"
+        formControlName="est_publie"
+      />
+
+      Festival publié
+
+    </label>
+
+
+    <div class="form-actions">
+
+      <button
+        type="submit"
+        [disabled]="
+          form.invalid ||
+          isSubmitting()
+        "
+      >
+
+        @if (isSubmitting()) {
+
+          Enregistrement...
+
+        } @else if (isEditMode()) {
+
+          Enregistrer
+
+        } @else {
+
+          Ajouter
+
+        }
+
+      </button>
+
+
+      <button
+        type="button"
+        [disabled]="isSubmitting()"
+        (click)="cancel()"
+      >
+        Annuler
+      </button>
+
+    </div>
+
+  </form>
+
+</section>

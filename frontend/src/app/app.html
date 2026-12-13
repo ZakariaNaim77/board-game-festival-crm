@@ -1,0 +1,23 @@
+<header class="app-header">
+  <a routerLink="/" class="brand">Gestion Festival</a>
+
+  <nav class="auth-nav">
+    @if (authService.currentUser(); as user) {
+      <span class="user-info">
+        {{ user.email }} — Niveau {{ user.niveauRole }}
+        @if (user.estTresorier) {
+          (Trésorier)
+        }
+      </span>
+      <button type="button" class="btn-logout" (click)="onLogout()">
+        Se déconnecter
+      </button>
+    } @else {
+      <a routerLink="/login" class="btn-login">Connexion</a>
+    }
+  </nav>
+</header>
+
+<main class="app-main">
+  <router-outlet />
+</main>

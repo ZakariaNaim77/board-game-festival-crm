@@ -1,0 +1,72 @@
+<section class="festival-detail">
+
+  <app-page-header
+    [title]="title()"
+    subtitle="Détails du festival"
+  >
+    <button
+      type="button"
+      (click)="back()"
+    >
+      Retour
+    </button>
+  </app-page-header>
+
+
+  @if (loading()) {
+
+    <p class="status-message">
+      Chargement...
+    </p>
+
+  } @else if (error()) {
+
+    <p class="error-message">
+      {{ error() }}
+    </p>
+
+  } @else if (festival(); as currentFestival) {
+
+    <app-festival-card
+      [festival]="currentFestival"
+      [availableTables]="availableTables()"
+    />
+
+
+    @if (canManage()) {
+
+      <div class="detail-actions">
+
+        <button
+          type="button"
+          (click)="edit()"
+        >
+          Modifier le festival
+        </button>
+
+      </div>
+
+    }
+
+
+    @if (isAuthenticated()) {
+
+      <app-zone-tarifaire-list
+      [festivalId]="currentFestival.id"
+      [canManage]="canManage()"
+      />
+
+    }
+    
+    <app-zone-plan-list
+    [festivalId]="currentFestival.id"
+    [canManage]="canManage()"
+    [showZoneTarifaire]="isAuthenticated()"
+    />
+
+
+    
+
+  }
+
+</section>

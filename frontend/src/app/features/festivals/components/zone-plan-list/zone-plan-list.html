@@ -1,0 +1,137 @@
+<section class="zone-list">
+
+  <div class="zone-list__header">
+
+    <div>
+
+      <h2>
+        Zones de plan
+      </h2>
+
+      <span>
+        {{ zones().length }}
+        zone(s)
+      </span>
+
+    </div>
+
+
+    @if (canManage()) {
+
+      <button
+        type="button"
+        (click)="openCreateForm()"
+      >
+        Ajouter une zone
+      </button>
+
+    }
+
+  </div>
+
+
+  @if (canManage() && showForm()) {
+
+    <app-zone-plan-form
+      [festivalId]="festivalId()"
+      (saved)="onSaved()"
+      (cancelled)="onCancelled()"
+    />
+
+  }
+
+
+  @if (
+    zonePlanService.loading()
+  ) {
+
+    <p class="status-message">
+      Chargement des zones de plan...
+    </p>
+
+  
+
+  } @else {
+
+    <div class="zones">
+
+      @for (
+        zone of zones();
+        track zone.id
+      ) {
+
+        <article class="zone-card">
+
+          <div class="zone-card__header">
+
+            <h3>
+              {{ zone.nom }}
+            </h3>
+
+          </div>
+
+
+          <div class="zone-card__content">
+
+            <p>
+              <strong>
+                Nombre de tables :
+              </strong>
+
+              {{ zone.nb_tables_total }}
+            </p>
+
+            @if (showZoneTarifaire() && zone.zone_tarifaire_id !== undefined) {
+
+              <p>
+                <strong>
+                  Zone tarifaire :
+                </strong>
+
+                {{ zone.zone_tarifaire_id }}
+              </p>
+
+            }
+
+          </div>
+
+
+          @if (canManage()) {
+
+            <div class="zone-card__actions">
+
+              <button
+                type="button"
+                (click)="editZone(zone)"
+              >
+                Modifier
+              </button>
+
+
+              <button
+                type="button"
+                (click)="deleteZone(zone)"
+              >
+                Supprimer
+              </button>
+
+            </div>
+
+          }
+
+        </article>
+
+      } @empty {
+
+        <p class="empty-message">
+          Aucune zone de plan
+          pour ce festival.
+        </p>
+
+      }
+
+    </div>
+
+  }
+
+</section>

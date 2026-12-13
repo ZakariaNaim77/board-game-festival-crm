@@ -1,0 +1,158 @@
+<section class="zone-form">
+
+  <h3>
+
+    @if (isEditMode()) {
+      Modifier la zone tarifaire
+    } @else {
+      Ajouter une zone tarifaire
+    }
+
+  </h3>
+
+
+  @if (submitError()) {
+
+    <p class="error-message">
+      {{ submitError() }}
+    </p>
+
+  }
+
+
+  <form
+    [formGroup]="form"
+    (ngSubmit)="submit()"
+  >
+
+    <div class="form-field">
+
+      <label for="nom">
+        Nom
+      </label>
+
+      <input
+        id="nom"
+        type="text"
+        formControlName="nom"
+      />
+
+      @if (
+        form.controls.nom.touched &&
+        form.controls.nom.invalid
+      ) {
+
+        <span class="error">
+          Le nom est obligatoire.
+        </span>
+
+      }
+
+    </div>
+
+
+    <div class="form-field">
+
+      <label for="nb_tables_total">
+        Nombre de tables
+      </label>
+
+      <input
+        id="nb_tables_total"
+        type="number"
+        min="1"
+        formControlName="nb_tables_total"
+      />
+
+    </div>
+
+
+    <div class="form-field">
+
+      <label for="surface_m2_par_table">
+        Surface par table (m²)
+      </label>
+
+      <input
+        id="surface_m2_par_table"
+        type="number"
+        min="0.01"
+        step="0.01"
+        formControlName="surface_m2_par_table"
+      />
+
+    </div>
+
+
+    <div class="form-field">
+
+      <label for="prix_table_centimes">
+        Prix par table (centimes)
+      </label>
+
+      <input
+        id="prix_table_centimes"
+        type="number"
+        min="0"
+        formControlName="prix_table_centimes"
+      />
+
+    </div>
+
+
+    <div class="form-field">
+
+      <label for="prix_m2_centimes">
+        Prix par m² (centimes)
+      </label>
+
+      <input
+        id="prix_m2_centimes"
+        type="number"
+        min="0"
+        formControlName="prix_m2_centimes"
+      />
+
+    </div>
+
+
+    <div class="form-actions">
+
+      <button
+        type="submit"
+        [disabled]="
+          form.invalid ||
+          isSubmitting()
+        "
+      >
+
+        @if (isSubmitting()) {
+
+          Enregistrement...
+
+        } @else if (isEditMode()) {
+
+          Enregistrer
+
+        } @else {
+
+          Ajouter
+
+        }
+
+      </button>
+
+
+      <button
+        type="button"
+        [disabled]="isSubmitting()"
+        (click)="cancel()"
+      >
+        Annuler
+      </button>
+
+    </div>
+
+  </form>
+
+</section>

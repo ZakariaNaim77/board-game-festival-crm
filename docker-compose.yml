@@ -1,0 +1,66 @@
+services:
+
+  db:
+    image: postgres:16
+    container_name: festival-db
+
+    environment:
+      POSTGRES_DB: festival
+      POSTGRES_USER: ${DB_USER:-festival_user}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-festival_password}
+
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+    networks:
+      - festival-net
+    ports:
+      - "5433:5432"
+
+
+  backend:
+    build:
+      context: ./backend
+
+    container_name: festival-api
+
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: festival
+      DB_USER: ${DB_USER:-festival_user}
+      DB_PASSWORD: ${DB_PASSWORD:-festival_password}
+      PORT: 3000
+      JWT_SECRET: ${JWT_SECRET:-festival_jwt_secret}
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:4200}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+
+    depends_on:
+      - db
+
+    networks:
+      - festival-net
+
+
+  frontend:
+    build:
+      context: ./frontend
+
+    container_name: festival-web
+
+    depends_on:
+      - backend
+
+    ports:
+      - "8080:80"
+
+    networks:
+      - festival-net
+
+
+volumes:
+  pgdata:
+
+
+networks:
+  festival-net:

@@ -1,0 +1,78 @@
+.festival-detail {
+  padding: 20px;
+}
+
+
+.detail-actions {
+  display: flex;
+
+  gap: 12px;
+
+  margin-top: 20px;
+  margin-bottom: 30px;
+}
+
+
+.detail-actions button,
+app-page-header button {
+  border: none;
+
+  padding: 10px 16px;
+
+  border-radius: 8px;
+
+  background: #2563eb;
+  color: white;
+
+  cursor: pointer;
+
+  transition: background 0.2s ease;
+}
+
+
+.detail-actions button:hover,
+app-page-header button:hover {
+  background: #1d4ed8;
+}
+
+
+.zones-section {
+  margin-top: 24px;
+
+  padding: 20px;
+
+  background: white;
+
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+
+  box-shadow:
+    0 4px 10px rgba(0, 0, 0, 0.06);
+}
+
+
+.zones-section h2 {
+  margin-top: 0;
+
+  color: #1f2937;
+}
+
+
+.status-message {
+  text-align: center;
+
+  padding: 30px;
+
+  color: #6b7280;
+}
+
+
+.error-message {
+  padding: 14px;
+
+  background: #fee2e2;
+  color: #b91c1c;
+
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+}
